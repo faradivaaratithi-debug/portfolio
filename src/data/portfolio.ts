@@ -20,7 +20,7 @@ export const profile = {
   github: "https://github.com/faradivaaratithi-debug",
   githubCoursework: "https://github.com/FaradivaTithi",
   // Paste your LinkedIn profile URL here to show the LinkedIn button.
-  linkedin: "",
+  linkedin: "https://www.linkedin.com/in/faradiva-haque-tithi",
   // Put your CV at public/cv.pdf, then set this to "/cv.pdf" to show the CV buttons.
   cv: "",
 };
