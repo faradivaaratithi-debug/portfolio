@@ -10,10 +10,12 @@ export const profile = {
     "I'm a full-stack web developer with a Computer Science & Engineering background from AIUB, and I enjoy turning ideas into products people can actually use. Most of my work is on the web: React and Next.js on the front end, REST APIs and PostgreSQL on the back end, and Google sign-in to tie it together.",
     "I like code that is easy to read, interfaces that feel calm, and shipping things end to end, from the database schema to a live deployment on Vercel. Outside web development, I've trained convolutional neural networks from scratch for image classification.",
   ],
+  // The "quick introduction" card at the top of the page.
   facts: [
     { label: "Focus", value: "Full-stack web development" },
-    { label: "Study", value: "B.Sc. in CSE, AIUB" },
-    { label: "Stack", value: "Next.js · React · TypeScript" },
+    { label: "Study", value: "Computer Science & Engineering, AIUB" },
+    { label: "Major", value: "Information Systems" },
+    { label: "Based in", value: "Dhaka, Bangladesh" },
     { label: "Open to", value: "Full-time roles & internships" },
   ],
   // Short status shown at the top of the page.
@@ -122,6 +124,7 @@ export const projects: Project[] = [
 
 export const education = {
   degree: "B.Sc. in Computer Science & Engineering",
+  major: "Major in Information Systems",
   school: "American International University-Bangladesh (AIUB)",
   // Add more courses here.
   coursework: ["Web Technologies", "Computer Vision & Pattern Recognition"],

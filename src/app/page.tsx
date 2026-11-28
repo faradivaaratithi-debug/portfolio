@@ -73,6 +73,7 @@ export default function Home() {
         <Section id="education" eyebrow="Education" title="Academic background." className="bg-gradient-to-b from-white via-lavender-50/60 to-white">
           <div className="max-w-3xl rounded-3xl border border-slate-100 bg-white p-8 shadow-sm">
             <h3 className="text-xl font-bold text-slate-800">{education.degree}</h3>
+            <p className="mt-1 text-slate-500">{education.major}</p>
             <p className="mt-1 font-medium text-sky-700">{education.school}</p>
             <p className="mt-6 text-sm font-semibold uppercase tracking-wider text-slate-500">Relevant coursework</p>
             <ul className="mt-3 flex flex-wrap gap-2">
@@ -152,14 +153,26 @@ function Hero() {
               <p className="text-sm text-slate-500">{profile.role}</p>
             </div>
           </div>
-          <dl className="mt-8 divide-y divide-slate-100">
+          <p className="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-lavender-600">
+            A quick introduction
+          </p>
+          <dl className="mt-2 divide-y divide-slate-100">
             {profile.facts.map((fact) => (
-              <div key={fact.label} className="flex justify-between gap-4 py-3 text-sm">
+              <div key={fact.label} className="grid grid-cols-[6rem_1fr] gap-4 py-3 text-sm">
                 <dt className="text-slate-500">{fact.label}</dt>
-                <dd className="text-right font-medium text-slate-800">{fact.value}</dd>
+                <dd className="font-medium text-slate-800">{fact.value}</dd>
               </div>
             ))}
           </dl>
+          <div className="mt-4 flex items-center justify-between rounded-2xl bg-gradient-to-r from-sky-50 to-lavender-50 px-4 py-3 text-xs font-medium text-slate-600">
+            <span className="flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-emerald-400" />
+              {profile.availability}
+            </span>
+            <a href="#contact" className="text-sky-700 hover:underline">
+              Say hello →
+            </a>
+          </div>
         </aside>
       </div>
     </section>
