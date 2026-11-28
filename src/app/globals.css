@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-jakarta);
+
+  /* Lavender palette (sky blue comes from Tailwind's built-in `sky` colors) */
+  --color-lavender-50: #f7f4ff;
+  --color-lavender-100: #efe9ff;
+  --color-lavender-200: #e0d6ff;
+  --color-lavender-300: #c9b8fc;
+  --color-lavender-400: #ac95f5;
+  --color-lavender-500: #9277ea;
+  --color-lavender-600: #775ad3;
+  --color-lavender-700: #5f46ad;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  @apply bg-white text-slate-700 antialiased;
+}
+
+/* Gradient text used for highlights */
+.text-gradient {
+  @apply bg-gradient-to-r from-sky-500 to-lavender-500 bg-clip-text text-transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

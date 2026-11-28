@@ -1,0 +1,206 @@
+import { ArrowUpRight, DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon } from "@/components/icons";
+import { Navbar } from "@/components/navbar";
+import { ProjectCard } from "@/components/project-card";
+import { Section } from "@/components/section";
+import { education, profile, projects, skillGroups } from "@/data/portfolio";
+
+const stats = [
+  { value: projects.length, label: "Projects built" },
+  { value: projects.filter((project) => project.live).length, label: "Apps live on Vercel" },
+  { value: new Set(projects.flatMap((project) => project.tech)).size, label: "Technologies used" },
+];
+
+export default function Home() {
+  return (
+    <>
+      <Navbar />
+      <main id="top">
+        <Hero />
+
+        <Section id="about" eyebrow="About me" title={<>Building things that feel <span className="text-gradient">simple to use.</span></>}>
+          <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
+            <div className="space-y-5 text-lg leading-relaxed text-slate-600">
+              {profile.about.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+            <dl className="grid grid-cols-3 gap-4 self-start lg:grid-cols-1">
+              {stats.map((stat) => (
+                <div key={stat.label} className="rounded-3xl bg-gradient-to-br from-sky-50 to-lavender-50 p-6">
+                  <dt className="text-sm text-slate-500">{stat.label}</dt>
+                  <dd className="text-gradient text-4xl font-extrabold">{stat.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </Section>
+
+        <Section id="skills" eyebrow="Skills" title="Tools I reach for." className="bg-gradient-to-b from-white via-sky-50/60 to-white">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {skillGroups.map((group) => (
+              <div key={group.title} className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm">
+                <h3 className="mb-4 font-bold text-slate-800">{group.title}</h3>
+                <ul className="flex flex-wrap gap-2">
+                  {group.skills.map((skill) => (
+                    <li key={skill} className="rounded-full bg-lavender-50 px-3 py-1 text-sm text-lavender-700">
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </Section>
+
+        <Section id="projects" eyebrow="Projects" title={<>Things I&apos;ve <span className="text-gradient">designed and built.</span></>}>
+          <div className="grid gap-8 md:grid-cols-2">
+            {projects.map((project) => (
+              <ProjectCard key={project.title} project={project} />
+            ))}
+          </div>
+          <p className="mt-10 text-center text-slate-600">
+            More on GitHub:{" "}
+            <a href={profile.github} target="_blank" rel="noreferrer" className="font-semibold text-sky-600 hover:underline">
+              projects
+            </a>{" "}
+            ·{" "}
+            <a href={profile.githubCoursework} target="_blank" rel="noreferrer" className="font-semibold text-lavender-600 hover:underline">
+              coursework
+            </a>
+          </p>
+        </Section>
+
+        <Section id="education" eyebrow="Education" title="Where I'm learning." className="bg-gradient-to-b from-white via-lavender-50/60 to-white">
+          <div className="max-w-3xl rounded-3xl border border-slate-100 bg-white p-8 shadow-sm">
+            <h3 className="text-xl font-bold text-slate-800">{education.degree}</h3>
+            <p className="mt-1 font-medium text-sky-700">{education.school}</p>
+            <p className="mt-6 text-sm font-semibold uppercase tracking-wider text-slate-500">Relevant coursework</p>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {education.coursework.map((course) => (
+                <li key={course} className="rounded-full bg-sky-50 px-3 py-1 text-sm text-sky-700">
+                  {course}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Section>
+
+        <Contact />
+      </main>
+
+      <footer className="border-t border-slate-100 py-8 text-center text-sm text-slate-500">
+        © {new Date().getFullYear()} {profile.name} · Built with Next.js &amp; Tailwind CSS
+      </footer>
+    </>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="relative overflow-hidden px-5 pb-24 pt-16 sm:pt-24">
+      {/* Soft background blobs */}
+      <div aria-hidden="true" className="absolute -left-32 -top-32 h-96 w-96 rounded-full bg-sky-200/60 blur-3xl" />
+      <div aria-hidden="true" className="absolute -right-24 top-24 h-96 w-96 rounded-full bg-lavender-200/70 blur-3xl" />
+
+      <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.3fr_1fr]">
+        <div>
+          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white/70 px-4 py-1.5 text-sm font-medium text-sky-700">
+            <span className="h-2 w-2 rounded-full bg-emerald-400" />
+            Open to internships
+          </p>
+          <h1 className="text-4xl font-extrabold leading-[1.1] tracking-tight text-slate-800 sm:text-6xl">
+            Hi, I&apos;m <span className="text-gradient">{profile.name}</span>
+          </h1>
+          <p className="mt-3 text-xl font-semibold text-slate-500">{profile.role}</p>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-600">{profile.tagline}</p>
+
+          <div className="mt-9 flex flex-wrap gap-3">
+            <a
+              href="#projects"
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-sky-500 to-lavender-500 px-6 py-3 font-semibold text-white shadow-lg shadow-sky-200 transition hover:opacity-90"
+            >
+              View my work <ArrowUpRight />
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-6 py-3 font-semibold text-slate-700 transition hover:border-lavender-300 hover:text-lavender-700"
+            >
+              Get in touch
+            </a>
+            {profile.cv && (
+              <a
+                href={profile.cv}
+                download
+                className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-6 py-3 font-semibold text-slate-700 transition hover:border-sky-300 hover:text-sky-700"
+              >
+                <DownloadIcon /> Download CV
+              </a>
+            )}
+          </div>
+        </div>
+
+        <aside className="rounded-[2rem] border border-white/80 bg-white/70 p-8 shadow-xl shadow-lavender-100 backdrop-blur">
+          <div className="flex items-center gap-4">
+            <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-400 to-lavender-500 text-2xl font-extrabold text-white">
+              {profile.name
+                .split(" ")
+                .map((part) => part[0])
+                .join("")}
+            </span>
+            <div>
+              <p className="font-bold text-slate-800">{profile.name}</p>
+              <p className="text-sm text-slate-500">{profile.role}</p>
+            </div>
+          </div>
+          <dl className="mt-8 divide-y divide-slate-100">
+            {profile.facts.map((fact) => (
+              <div key={fact.label} className="flex justify-between gap-4 py-3 text-sm">
+                <dt className="text-slate-500">{fact.label}</dt>
+                <dd className="text-right font-medium text-slate-800">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </aside>
+      </div>
+    </section>
+  );
+}
+
+function Contact() {
+  const links = [
+    { href: `mailto:${profile.email}`, label: profile.email, icon: <MailIcon />, show: Boolean(profile.email) },
+    { href: profile.github, label: "GitHub", icon: <GitHubIcon />, show: Boolean(profile.github) },
+    { href: profile.linkedin, label: "LinkedIn", icon: <LinkedInIcon />, show: Boolean(profile.linkedin) },
+    { href: profile.cv, label: "Download CV", icon: <DownloadIcon className="h-5 w-5" />, show: Boolean(profile.cv) },
+  ].filter((link) => link.show);
+
+  return (
+    <section id="contact" className="px-5 py-20 sm:py-24">
+      <div className="mx-auto max-w-4xl rounded-[2.5rem] bg-gradient-to-br from-sky-500 via-sky-400 to-lavender-500 p-10 text-center shadow-2xl shadow-sky-200 sm:p-16">
+        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-white/80">Contact</p>
+        <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+          Let&apos;s build something together.
+        </h2>
+        <p className="mx-auto mt-4 max-w-xl text-lg text-white/90">
+          I&apos;m looking for internship opportunities. If you have a role, a project or a question, I&apos;d love
+          to hear from you.
+        </p>
+        <ul className="mt-10 flex flex-wrap justify-center gap-3">
+          {links.map((link) => (
+            <li key={link.label}>
+              <a
+                href={link.href}
+                target={link.href.startsWith("http") ? "_blank" : undefined}
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 font-semibold text-slate-700 shadow-md transition hover:-translate-y-0.5 hover:text-lavender-700"
+              >
+                {link.icon}
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}

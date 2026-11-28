@@ -1,0 +1,33 @@
+# Faradiva Haque Tithi — Portfolio
+
+My personal portfolio website, built with **Next.js 16**, **React 19**, **TypeScript** and **Tailwind CSS 4**, in a sky blue and lavender theme.
+
+**Live site:** _added after deployment_
+
+## Sections
+
+- **Hero:** introduction and quick facts
+- **About:** a short bio and project stats
+- **Skills:** grouped by frontend, backend, auth & DevOps, and machine learning
+- **Projects:** DevInk, StudyFlow, a mango leaf disease CNN, and a PHP MVC web app, with live demos and source links
+- **Education:** B.Sc. in CSE at AIUB
+- **Contact:** email, GitHub, LinkedIn and CV
+
+## Editing the content
+
+All text lives in [`src/data/portfolio.ts`](src/data/portfolio.ts). You don't need to touch any components.
+
+- **Add a project:** add an object to the `projects` array.
+- **Show LinkedIn:** paste your profile URL into `linkedin`.
+- **Add your CV:** save it as `public/cv.pdf` and set `cv: "/cv.pdf"`. The "Download CV" buttons then appear automatically.
+
+## Run locally
+
+```bash
+npm install
+npm run dev     # http://localhost:3000
+```
+
+## Deploy
+
+The site is deployed on Vercel. Every push to `main` deploys automatically.
