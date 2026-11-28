@@ -35,6 +35,8 @@ export const skillGroups = [
   {
     title: "UI Design",
     skills: [
+      "Figma",
+      "Wireframing & prototyping",
       "Visual hierarchy",
       "Layout & spacing",
       "Typography & colour",
