@@ -5,8 +5,6 @@ export const profile = {
   shortName: "Tithi",
   role: "UI Designer & Frontend Developer",
   tagline: "I design clear, friendly interfaces and build them with React and Next.js.",
-  about:
-    "CSE student at AIUB (Information Systems). I design in Figma and build responsive, accessible web apps, from layout to live deployment.",
   // The "quick introduction" card at the top of the page.
   facts: [
     { label: "Focus", value: "UI design & frontend" },

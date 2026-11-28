@@ -12,32 +12,12 @@ import {
   skillGroups,
 } from "@/data/portfolio";
 
-const stats = [
-  { value: projects.length, label: "Projects" },
-  { value: projects.filter((project) => project.live?.includes("vercel.app")).length, label: "Live apps" },
-  { value: skillGroups.flatMap((group) => group.skills).length, label: "Skills" },
-];
-
 export default function Home() {
   return (
     <>
       <Navbar />
       <main id="top">
         <Hero />
-
-        <Section id="about" eyebrow="About" title={<>Design that feels <span className="text-gradient">simple.</span></>}>
-          <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
-            <p className="text-lg leading-relaxed text-slate-600 dark:text-slate-300">{profile.about}</p>
-            <dl className="grid grid-cols-3 gap-4">
-              {stats.map((stat) => (
-                <div key={stat.label} className="rounded-3xl bg-gradient-to-br from-sky-50 dark:from-sky-950/60 to-lavender-50 dark:to-lavender-950/60 p-5">
-                  <dd className="text-gradient text-3xl font-extrabold">{stat.value}</dd>
-                  <dt className="text-sm text-slate-500 dark:text-slate-400">{stat.label}</dt>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </Section>
 
         <Section id="skills" eyebrow="Skills" title="What I work with." className="bg-gradient-to-b from-white dark:from-slate-950 via-sky-50/60 dark:via-sky-950/30 to-white dark:to-slate-950">
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
