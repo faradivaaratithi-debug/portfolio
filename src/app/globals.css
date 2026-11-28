@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Dark mode is switched by a `dark` class on <html> (see the theme toggle) */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: var(--font-jakarta);
 
@@ -12,6 +15,9 @@
   --color-lavender-500: #9277ea;
   --color-lavender-600: #775ad3;
   --color-lavender-700: #5f46ad;
+  --color-lavender-800: #483585;
+  --color-lavender-900: #30245a;
+  --color-lavender-950: #1d1638;
 }
 
 html {
@@ -19,13 +25,17 @@ html {
   scroll-padding-top: 5rem;
 }
 
-body {
-  @apply bg-white text-slate-700 antialiased;
+html.dark {
+  color-scheme: dark;
 }
 
 /* Gradient text used for highlights */
 .text-gradient {
   @apply bg-gradient-to-r from-sky-500 to-lavender-500 bg-clip-text text-transparent;
+}
+
+.dark .text-gradient {
+  @apply from-sky-400 to-lavender-400;
 }
 
 @media (prefers-reduced-motion: reduce) {

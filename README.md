@@ -1,6 +1,6 @@
 # Faradiva Haque Tithi — Portfolio
 
-My portfolio as a UI designer and frontend developer, built with **Next.js 16**, **React 19**, **TypeScript** and **Tailwind CSS 4**, in a sky blue and lavender theme.
+My portfolio as a UI designer and frontend developer, built with **Next.js 16**, **React 19**, **TypeScript** and **Tailwind CSS 4**, in a sky blue and lavender theme with light and dark modes.
 
 **Live site:** https://faradiva-haque-tithi-portfolio.vercel.app
 
