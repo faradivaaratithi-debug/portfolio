@@ -20,13 +20,13 @@ export function ProjectCard({ project }: { project: Project }) {
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-3xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-sky-100 dark:hover:shadow-black/40">
-      <div className={cn("relative h-36 bg-gradient-to-br p-6", accent.banner)}>
+      <div className={cn("relative h-24 overflow-hidden bg-gradient-to-br p-5", accent.banner)}>
         <span className="rounded-full bg-white/80 dark:bg-slate-900/80 px-3 py-1 text-xs font-semibold text-slate-700 dark:text-slate-200 backdrop-blur">
           {project.kind}
         </span>
         <span
           aria-hidden="true"
-          className="absolute -bottom-6 right-6 text-8xl font-black text-white/40 transition group-hover:text-white/60"
+          className="absolute -bottom-5 right-5 text-7xl font-black text-white/40 transition group-hover:text-white/60"
         >
           {project.title.charAt(0)}
         </span>
@@ -36,14 +36,16 @@ export function ProjectCard({ project }: { project: Project }) {
         <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100">{project.title}</h3>
         <p className="mt-2 text-slate-600 dark:text-slate-300">{project.description}</p>
 
-        <ul className="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300">
-          {project.highlights.map((item) => (
-            <li key={item} className="flex gap-2">
-              <span className={accent.dot}>✦</span>
-              {item}
-            </li>
-          ))}
-        </ul>
+        {project.highlights.length > 0 && (
+          <ul className="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+            {project.highlights.map((item) => (
+              <li key={item} className="flex gap-2">
+                <span className={accent.dot}>✦</span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        )}
 
         <ul className="mt-5 flex flex-wrap gap-2">
           {project.tech.map((tech) => (

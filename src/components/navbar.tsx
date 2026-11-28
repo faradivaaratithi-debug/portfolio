@@ -4,10 +4,10 @@ import { profile } from "@/data/portfolio";
 
 const links = [
   { href: "#about", label: "About" },
-  { href: "#design", label: "Design" },
   { href: "#skills", label: "Skills" },
-  { href: "#projects", label: "Projects" },
   { href: "#experience", label: "Experience" },
+  { href: "#projects", label: "Projects" },
+  { href: "#publication", label: "Publication" },
   { href: "#education", label: "Education" },
   { href: "#contact", label: "Contact" },
 ];

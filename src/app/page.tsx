@@ -4,21 +4,18 @@ import { Navbar } from "@/components/navbar";
 import { ProjectCard } from "@/components/project-card";
 import { Section } from "@/components/section";
 import {
-  designPrinciples,
   education,
   experience,
   profile,
   projects,
+  publications,
   skillGroups,
 } from "@/data/portfolio";
 
 const stats = [
-  { value: projects.length, label: "Projects built" },
-  {
-    value: projects.filter((project) => project.live?.includes("vercel.app")).length,
-    label: "Apps live on Vercel",
-  },
-  { value: new Set(projects.flatMap((project) => project.tech)).size, label: "Technologies used" },
+  { value: projects.length, label: "Projects" },
+  { value: projects.filter((project) => project.live?.includes("vercel.app")).length, label: "Live apps" },
+  { value: skillGroups.flatMap((group) => group.skills).length, label: "Skills" },
 ];
 
 export default function Home() {
@@ -28,38 +25,21 @@ export default function Home() {
       <main id="top">
         <Hero />
 
-        <Section id="about" eyebrow="About me" title={<>Building things that feel <span className="text-gradient">simple to use.</span></>}>
-          <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
-            <div className="space-y-5 text-lg leading-relaxed text-slate-600 dark:text-slate-300">
-              {profile.about.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-            <dl className="grid grid-cols-3 gap-4 self-start lg:grid-cols-1">
+        <Section id="about" eyebrow="About" title={<>Design that feels <span className="text-gradient">simple.</span></>}>
+          <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
+            <p className="text-lg leading-relaxed text-slate-600 dark:text-slate-300">{profile.about}</p>
+            <dl className="grid grid-cols-3 gap-4">
               {stats.map((stat) => (
-                <div key={stat.label} className="rounded-3xl bg-gradient-to-br from-sky-50 dark:from-sky-950/60 to-lavender-50 dark:to-lavender-950/60 p-6">
+                <div key={stat.label} className="rounded-3xl bg-gradient-to-br from-sky-50 dark:from-sky-950/60 to-lavender-50 dark:to-lavender-950/60 p-5">
+                  <dd className="text-gradient text-3xl font-extrabold">{stat.value}</dd>
                   <dt className="text-sm text-slate-500 dark:text-slate-400">{stat.label}</dt>
-                  <dd className="text-gradient text-4xl font-extrabold">{stat.value}</dd>
                 </div>
               ))}
             </dl>
           </div>
         </Section>
 
-        <Section id="design" eyebrow="How I design" title={<>Interfaces that feel <span className="text-gradient">clear and calm.</span></>} className="bg-gradient-to-b from-white dark:from-slate-950 via-lavender-50/60 dark:via-lavender-950/40 to-white dark:to-slate-950">
-          <ol className="grid gap-6 sm:grid-cols-2">
-            {designPrinciples.map((principle, index) => (
-              <li key={principle.title} className="rounded-3xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-7 shadow-sm">
-                <span className="text-gradient text-sm font-extrabold">0{index + 1}</span>
-                <h3 className="mt-2 text-lg font-bold text-slate-800 dark:text-slate-100">{principle.title}</h3>
-                <p className="mt-2 text-slate-600 dark:text-slate-300">{principle.text}</p>
-                <p className="mt-4 rounded-2xl bg-sky-50 dark:bg-sky-950/60 px-4 py-3 text-sm text-sky-800 dark:text-sky-200">{principle.example}</p>
-              </li>
-            ))}
-          </ol>
-        </Section>
-
-        <Section id="skills" eyebrow="Skills" title="Tools I reach for." className="bg-gradient-to-b from-white dark:from-slate-950 via-sky-50/60 dark:via-sky-950/30 to-white dark:to-slate-950">
+        <Section id="skills" eyebrow="Skills" title="What I work with." className="bg-gradient-to-b from-white dark:from-slate-950 via-sky-50/60 dark:via-sky-950/30 to-white dark:to-slate-950">
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {skillGroups.map((group) => (
               <div key={group.title} className="rounded-3xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
@@ -76,8 +56,19 @@ export default function Home() {
           </div>
         </Section>
 
-        <Section id="projects" eyebrow="Projects" title={<>Things I&apos;ve <span className="text-gradient">designed and built.</span></>}>
-          <div className="grid gap-8 md:grid-cols-2">
+        <Section id="experience" eyebrow="Experience" title="Leadership & roles.">
+          <ul className="grid gap-5 sm:grid-cols-2">
+            {experience.map((item) => (
+              <li key={item.role} className="rounded-3xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
+                <h3 className="font-bold text-slate-800 dark:text-slate-100">{item.role}</h3>
+                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{item.org}</p>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section id="projects" eyebrow="Projects" title={<>Things I&apos;ve <span className="text-gradient">designed and built.</span></>} className="bg-gradient-to-b from-white dark:from-slate-950 via-lavender-50/60 dark:via-lavender-950/40 to-white dark:to-slate-950">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {projects.map((project) => (
               <ProjectCard key={project.title} project={project} />
             ))}
@@ -94,21 +85,20 @@ export default function Home() {
           </p>
         </Section>
 
-        <Section id="experience" eyebrow="Experience & achievements" title={<>Leading, writing and <span className="text-gradient">showing up.</span></>} className="bg-gradient-to-b from-white dark:from-slate-950 via-sky-50/60 dark:via-sky-950/30 to-white dark:to-slate-950">
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {experience.map((item) => (
-              <li key={item.role} className="rounded-3xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
+        <Section id="publication" eyebrow="Publication & achievements" title="Research and recognition.">
+          <ul className="grid gap-5 sm:grid-cols-2">
+            {publications.map((item) => (
+              <li key={item.title} className="rounded-3xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
                 <span className="rounded-full bg-lavender-50 dark:bg-lavender-900/40 px-3 py-1 text-xs font-semibold text-lavender-700 dark:text-lavender-200">
                   {item.type}
                 </span>
-                <h3 className="mt-4 font-bold text-slate-800 dark:text-slate-100">{item.role}</h3>
-                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{item.org}</p>
+                <h3 className="mt-4 font-bold text-slate-800 dark:text-slate-100">{item.title}</h3>
               </li>
             ))}
           </ul>
         </Section>
 
-        <Section id="education" eyebrow="Education" title="Academic background." className="bg-gradient-to-b from-white dark:from-slate-950 via-lavender-50/60 dark:via-lavender-950/40 to-white dark:to-slate-950">
+        <Section id="education" eyebrow="Education" title="Academic background." className="bg-gradient-to-b from-white dark:from-slate-950 via-sky-50/60 dark:via-sky-950/30 to-white dark:to-slate-950">
           <ol className="relative max-w-3xl space-y-6 border-l-2 border-sky-100 dark:border-slate-800 pl-8">
             {education.map((item) => (
               <li key={item.degree} className="relative rounded-3xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-7 shadow-sm">
@@ -120,15 +110,6 @@ export default function Home() {
                 <h3 className="mt-1 text-lg font-bold text-slate-800 dark:text-slate-100">{item.degree}</h3>
                 <p className="text-slate-500 dark:text-slate-400">{item.detail}</p>
                 <p className="mt-1 font-medium text-sky-700 dark:text-sky-300">{item.school}</p>
-                {item.coursework.length > 0 && (
-                  <ul className="mt-4 flex flex-wrap gap-2">
-                    {item.coursework.map((course) => (
-                      <li key={course} className="rounded-full bg-sky-50 dark:bg-sky-950/60 px-3 py-1 text-sm text-sky-700 dark:text-sky-300">
-                        {course}
-                      </li>
-                    ))}
-                  </ul>
-                )}
               </li>
             ))}
           </ol>
@@ -138,7 +119,7 @@ export default function Home() {
       </main>
 
       <footer className="border-t border-slate-100 dark:border-slate-800 py-8 text-center text-sm text-slate-500 dark:text-slate-400">
-        © {new Date().getFullYear()} {profile.name} · Built with Next.js &amp; Tailwind CSS
+        © {new Date().getFullYear()} {profile.name}
       </footer>
     </>
   );
