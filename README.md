@@ -2,7 +2,7 @@
 
 My personal portfolio website, built with **Next.js 16**, **React 19**, **TypeScript** and **Tailwind CSS 4**, in a sky blue and lavender theme.
 
-**Live site:** _added after deployment_
+**Live site:** https://faradiva-haque-tithi-portfolio.vercel.app
 
 ## Sections
 
