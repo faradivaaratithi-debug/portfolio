@@ -2,7 +2,7 @@ import { ArrowUpRight, DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon } from "
 import { Navbar } from "@/components/navbar";
 import { ProjectCard } from "@/components/project-card";
 import { Section } from "@/components/section";
-import { education, profile, projects, skillGroups } from "@/data/portfolio";
+import { designPrinciples, education, profile, projects, skillGroups } from "@/data/portfolio";
 
 const stats = [
   { value: projects.length, label: "Projects built" },
@@ -35,8 +35,21 @@ export default function Home() {
           </div>
         </Section>
 
+        <Section id="design" eyebrow="How I design" title={<>Interfaces that feel <span className="text-gradient">clear and calm.</span></>} className="bg-gradient-to-b from-white via-lavender-50/60 to-white">
+          <ol className="grid gap-6 sm:grid-cols-2">
+            {designPrinciples.map((principle, index) => (
+              <li key={principle.title} className="rounded-3xl border border-slate-100 bg-white p-7 shadow-sm">
+                <span className="text-gradient text-sm font-extrabold">0{index + 1}</span>
+                <h3 className="mt-2 text-lg font-bold text-slate-800">{principle.title}</h3>
+                <p className="mt-2 text-slate-600">{principle.text}</p>
+                <p className="mt-4 rounded-2xl bg-sky-50 px-4 py-3 text-sm text-sky-800">{principle.example}</p>
+              </li>
+            ))}
+          </ol>
+        </Section>
+
         <Section id="skills" eyebrow="Skills" title="Tools I reach for." className="bg-gradient-to-b from-white via-sky-50/60 to-white">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {skillGroups.map((group) => (
               <div key={group.title} className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm">
                 <h3 className="mb-4 font-bold text-slate-800">{group.title}</h3>

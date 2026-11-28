@@ -1,6 +1,6 @@
 # Faradiva Haque Tithi — Portfolio
 
-My personal portfolio website, built with **Next.js 16**, **React 19**, **TypeScript** and **Tailwind CSS 4**, in a sky blue and lavender theme.
+My portfolio as a UI designer and frontend developer, built with **Next.js 16**, **React 19**, **TypeScript** and **Tailwind CSS 4**, in a sky blue and lavender theme.
 
 **Live site:** https://faradiva-haque-tithi-portfolio.vercel.app
 
@@ -8,7 +8,8 @@ My personal portfolio website, built with **Next.js 16**, **React 19**, **TypeSc
 
 - **Hero:** introduction and quick facts
 - **About:** a short bio and project stats
-- **Skills:** grouped by frontend, backend, auth & DevOps, and machine learning
+- **How I design:** four UI design principles, each with a real example
+- **Skills:** grouped by UI design, frontend, backend, auth & DevOps, and machine learning
 - **Projects:** DevInk, StudyFlow, a mango leaf disease CNN, and a PHP MVC web app, with live demos and source links
 - **Education:** B.Sc. in CSE at AIUB
 - **Contact:** email, GitHub, LinkedIn and CV

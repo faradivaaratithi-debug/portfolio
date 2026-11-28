@@ -3,16 +3,16 @@
 export const profile = {
   name: "Faradiva Haque Tithi",
   shortName: "Tithi",
-  role: "Full-Stack Web Developer",
+  role: "UI Designer & Frontend Developer",
   tagline:
-    "I build clean, full-stack web apps with React and Next.js, and I'm exploring computer vision with PyTorch.",
+    "I design clear, friendly interfaces and build them with React and Next.js, from the first layout to a live, full-stack product.",
   about: [
-    "I'm a full-stack web developer with a Computer Science & Engineering background from AIUB, and I enjoy turning ideas into products people can actually use. Most of my work is on the web: React and Next.js on the front end, REST APIs and PostgreSQL on the back end, and Google sign-in to tie it together.",
-    "I like code that is easy to read, interfaces that feel calm, and shipping things end to end, from the database schema to a live deployment on Vercel. Outside web development, I've trained convolutional neural networks from scratch for image classification.",
+    "I'm a UI designer and frontend developer with a Computer Science & Engineering background from AIUB. I care about how a product feels: clear layouts, calm colours, readable typography and interactions that make sense without a manual.",
+    "Because I can also build the back end (REST APIs, PostgreSQL and Google sign-in), my designs don't stop at a mockup. I take them all the way to a responsive, accessible interface deployed on Vercel. Outside the web, I've trained convolutional neural networks from scratch for image classification.",
   ],
   // The "quick introduction" card at the top of the page.
   facts: [
-    { label: "Focus", value: "Full-stack web development" },
+    { label: "Focus", value: "UI design & frontend development" },
     { label: "Study", value: "Computer Science & Engineering, AIUB" },
     { label: "Major", value: "Information Systems" },
     { label: "Based in", value: "Dhaka, Bangladesh" },
@@ -21,7 +21,7 @@ export const profile = {
   // Short status shown at the top of the page.
   availability: "Open to work",
   contactNote:
-    "I'm open to full-time developer roles, internships and freelance projects. If you have a role, a project or a question, I'd love to hear from you.",
+    "I'm open to full-time UI design, frontend and full-stack roles, as well as internships and freelance projects. If you have a role, a project or a question, I'd love to hear from you.",
   email: "tithifaradivahaque@gmail.com",
   github: "https://github.com/faradivaaratithi-debug",
   githubCoursework: "https://github.com/FaradivaTithi",
@@ -32,6 +32,17 @@ export const profile = {
 };
 
 export const skillGroups = [
+  {
+    title: "UI Design",
+    skills: [
+      "Visual hierarchy",
+      "Layout & spacing",
+      "Typography & colour",
+      "Design systems",
+      "Responsive design",
+      "Accessibility",
+    ],
+  },
   {
     title: "Frontend",
     skills: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML & CSS"],
@@ -47,6 +58,30 @@ export const skillGroups = [
   {
     title: "Machine Learning",
     skills: ["Python", "PyTorch", "CNNs", "scikit-learn", "Google Colab"],
+  },
+];
+
+// "How I design" section: the principles behind the interfaces.
+export const designPrinciples = [
+  {
+    title: "Clarity first",
+    text: "Every screen has one main job. I use size, weight and spacing so the most important action is obvious at a glance.",
+    example: "DevInk's editor puts the title and content first, with Write and Preview one click apart.",
+  },
+  {
+    title: "One consistent system",
+    text: "A small set of colours, radii and spacing steps, reused everywhere, so the whole product feels like one piece.",
+    example: "This portfolio uses just two accent colours, sky blue and lavender, across every component.",
+  },
+  {
+    title: "Calm by design",
+    text: "Soft colours, generous white space and clear feedback keep people focused instead of overwhelmed.",
+    example: "StudyFlow uses a calm, dark palette made for long study sessions.",
+  },
+  {
+    title: "Works for everyone",
+    text: "Layouts adapt from phone to desktop, text keeps strong contrast, and everything works with a keyboard.",
+    example: "Real buttons and links, alt text on images, and mobile-first layouts by default.",
   },
 ];
 
@@ -71,6 +106,7 @@ export const projects: Project[] = [
       "Google sign-in with database sessions and role-based access",
       "REST API with Zod validation and owner/admin permission checks",
       "Markdown editor with live preview, drafts, tags, search and pagination",
+      "Responsive interface built from a small, consistent set of Tailwind components",
     ],
     tech: ["Next.js 16", "TypeScript", "Prisma", "PostgreSQL", "Better Auth", "Tailwind CSS"],
     live: "https://devink-orcin.vercel.app",
@@ -86,6 +122,7 @@ export const projects: Project[] = [
       "Google sign-in with Firebase Authentication",
       "Per-user data in Cloud Firestore, protected by security rules",
       "Works offline as a demo, using sample data stored in the browser",
+      "Calm, dark interface designed for long focus sessions",
     ],
     tech: ["React", "Vite", "Firebase Auth", "Cloud Firestore", "JavaScript"],
     live: "https://studyflow-so-thy.vercel.app",
