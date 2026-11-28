@@ -8,7 +8,8 @@ export const profile = {
     "I design clear, friendly interfaces and build them with React and Next.js, from the first layout to a live, full-stack product.",
   about: [
     "I'm a UI designer and frontend developer with a Computer Science & Engineering background from AIUB. I care about how a product feels: clear layouts, calm colours, readable typography and interactions that make sense without a manual.",
-    "Because I can also build the back end (REST APIs, PostgreSQL and Google sign-in), my designs don't stop at a mockup. I take them all the way to a responsive, accessible interface deployed on Vercel. Outside the web, I've trained convolutional neural networks from scratch for image classification.",
+    "Because I can also build the back end (REST APIs, PostgreSQL and Google sign-in), my designs don't stop at a mockup. I take them all the way to a responsive, accessible interface deployed on Vercel. Outside the web, I've trained convolutional neural networks for image classification.",
+    "I also bring a writer's eye: I love storytelling and content writing, won 2nd prize in a story writing competition, and spend my free time reading, gardening and taking photos.",
   ],
   // The "quick introduction" card at the top of the page.
   facts: [
@@ -29,6 +30,8 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/faradiva-haque-tithi",
   // Put your CV at public/cv.pdf, then set this to "/cv.pdf" to show the CV buttons.
   cv: "",
+  // Profile photo in the public folder.
+  photo: "/profile.jpg",
 };
 
 export const skillGroups = [
@@ -43,6 +46,7 @@ export const skillGroups = [
       "Design systems",
       "Responsive design",
       "Accessibility",
+      "Canva",
     ],
   },
   {
@@ -51,15 +55,19 @@ export const skillGroups = [
   },
   {
     title: "Backend",
-    skills: ["Node.js", "REST APIs", "PostgreSQL", "Prisma ORM", "PHP (MVC)", "Firebase"],
+    skills: ["Node.js", "REST APIs", "PostgreSQL", "SQL", "Prisma ORM", "PHP (MVC)", "Firebase"],
   },
   {
-    title: "Auth & DevOps",
-    skills: ["Google OAuth", "Better Auth", "Git & GitHub", "Vercel", "Vite"],
+    title: "Tools",
+    skills: ["Git & GitHub", "Vercel", "Vite", "Google OAuth", "Microsoft Office", "PowerPoint"],
   },
   {
     title: "Machine Learning",
     skills: ["Python", "PyTorch", "CNNs", "scikit-learn", "Google Colab"],
+  },
+  {
+    title: "Communication",
+    skills: ["Content writing", "Storytelling", "Photography", "Leadership", "Organisation"],
   },
 ];
 
@@ -94,7 +102,9 @@ export type Project = {
   highlights: string[];
   tech: string[];
   live?: string;
-  source: string;
+  // Button text for the live link (defaults to "Live demo").
+  liveLabel?: string;
+  source?: string;
   accent: "sky" | "lavender";
 };
 
@@ -132,6 +142,20 @@ export const projects: Project[] = [
     accent: "lavender",
   },
   {
+    title: "Canva Portfolio",
+    kind: "Visual design · Canva",
+    description:
+      "A 10-page visual portfolio designed in Canva, introducing me, my education, skills, projects and achievements.",
+    highlights: [
+      "Photo-led cover with an elegant serif title and a clear role badge",
+      "Covers my education, skills, projects, experience and achievements",
+    ],
+    tech: ["Canva", "Layout", "Typography", "Visual storytelling"],
+    live: "https://www.canva.com/design/DAGZAcpMi5M/cyg609Bh6c-E3jHTRx1v_g/view",
+    liveLabel: "View design",
+    accent: "sky",
+  },
+  {
     title: "Mango Leaf Disease Classifier",
     kind: "Computer vision · Coursework",
     description:
@@ -143,7 +167,7 @@ export const projects: Project[] = [
     ],
     tech: ["Python", "PyTorch", "torchvision", "scikit-learn", "Google Colab"],
     source: "https://github.com/FaradivaTithi/CVPR",
-    accent: "sky",
+    accent: "lavender",
   },
   {
     title: "PHP MVC Web Application",
@@ -157,14 +181,41 @@ export const projects: Project[] = [
     ],
     tech: ["PHP", "MVC", "Apache", "HTML & CSS"],
     source: "https://github.com/FaradivaTithi/Summer_WTech",
-    accent: "lavender",
+    accent: "sky",
   },
 ];
 
-export const education = {
-  degree: "B.Sc. in Computer Science & Engineering",
-  major: "Major in Information Systems",
-  school: "American International University-Bangladesh (AIUB)",
-  // Add more courses here.
-  coursework: ["Web Technologies", "Computer Vision & Pattern Recognition"],
-};
+// "Experience & achievements" section.
+export const experience = [
+  { role: "Campus Ambassador", org: "Suhash", type: "Experience" },
+  { role: "Lance Corporal (LCpl)", org: "Bangladesh National Cadet Corps (BNCC)", type: "Leadership" },
+  { role: "Line Following Robot for Multipurpose Usage", org: "University project, AIUB", type: "Project" },
+  { role: "Barriers to Digital Equity", org: "Publication", type: "Research" },
+  { role: "2nd prize, story writing", org: "Writing competition", type: "Achievement" },
+  { role: "Poster presentation", org: "Academic presentation", type: "Achievement" },
+];
+
+export const education = [
+  {
+    degree: "B.Sc. in Computer Science & Engineering",
+    detail: "Major in Information Systems",
+    school: "American International University-Bangladesh (AIUB)",
+    years: "2022 – Present",
+    // Add more courses here.
+    coursework: ["Web Technologies", "Computer Vision & Pattern Recognition"],
+  },
+  {
+    degree: "Higher Secondary Certificate (HSC)",
+    detail: "Science",
+    school: "Bangladesh Navy College, Dhaka",
+    years: "2021",
+    coursework: [],
+  },
+  {
+    degree: "Secondary School Certificate (SSC)",
+    detail: "Science",
+    school: "Monipur High School & College",
+    years: "2019",
+    coursework: [],
+  },
+];

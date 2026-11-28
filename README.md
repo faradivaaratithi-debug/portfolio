@@ -10,8 +10,9 @@ My portfolio as a UI designer and frontend developer, built with **Next.js 16**,
 - **About:** a short bio and project stats
 - **How I design:** four UI design principles, each with a real example
 - **Skills:** grouped by UI design, frontend, backend, auth & DevOps, and machine learning
-- **Projects:** DevInk, StudyFlow, a mango leaf disease CNN, and a PHP MVC web app, with live demos and source links
-- **Education:** B.Sc. in CSE at AIUB
+- **Projects:** DevInk, StudyFlow, my Canva portfolio, a mango leaf disease CNN, and a PHP MVC web app
+- **Experience & achievements:** BNCC, Campus Ambassador, publication, robot project and prizes
+- **Education:** B.Sc. in CSE at AIUB, HSC and SSC
 - **Contact:** email, GitHub, LinkedIn and CV
 
 ## Editing the content

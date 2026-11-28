@@ -1,12 +1,23 @@
+import Image from "next/image";
 import { ArrowUpRight, DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon } from "@/components/icons";
 import { Navbar } from "@/components/navbar";
 import { ProjectCard } from "@/components/project-card";
 import { Section } from "@/components/section";
-import { designPrinciples, education, profile, projects, skillGroups } from "@/data/portfolio";
+import {
+  designPrinciples,
+  education,
+  experience,
+  profile,
+  projects,
+  skillGroups,
+} from "@/data/portfolio";
 
 const stats = [
   { value: projects.length, label: "Projects built" },
-  { value: projects.filter((project) => project.live).length, label: "Apps live on Vercel" },
+  {
+    value: projects.filter((project) => project.live?.includes("vercel.app")).length,
+    label: "Apps live on Vercel",
+  },
   { value: new Set(projects.flatMap((project) => project.tech)).size, label: "Technologies used" },
 ];
 
@@ -83,20 +94,44 @@ export default function Home() {
           </p>
         </Section>
 
+        <Section id="experience" eyebrow="Experience & achievements" title={<>Leading, writing and <span className="text-gradient">showing up.</span></>} className="bg-gradient-to-b from-white via-sky-50/60 to-white">
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {experience.map((item) => (
+              <li key={item.role} className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm">
+                <span className="rounded-full bg-lavender-50 px-3 py-1 text-xs font-semibold text-lavender-700">
+                  {item.type}
+                </span>
+                <h3 className="mt-4 font-bold text-slate-800">{item.role}</h3>
+                <p className="mt-1 text-sm text-slate-500">{item.org}</p>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
         <Section id="education" eyebrow="Education" title="Academic background." className="bg-gradient-to-b from-white via-lavender-50/60 to-white">
-          <div className="max-w-3xl rounded-3xl border border-slate-100 bg-white p-8 shadow-sm">
-            <h3 className="text-xl font-bold text-slate-800">{education.degree}</h3>
-            <p className="mt-1 text-slate-500">{education.major}</p>
-            <p className="mt-1 font-medium text-sky-700">{education.school}</p>
-            <p className="mt-6 text-sm font-semibold uppercase tracking-wider text-slate-500">Relevant coursework</p>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {education.coursework.map((course) => (
-                <li key={course} className="rounded-full bg-sky-50 px-3 py-1 text-sm text-sky-700">
-                  {course}
-                </li>
-              ))}
-            </ul>
-          </div>
+          <ol className="relative max-w-3xl space-y-6 border-l-2 border-sky-100 pl-8">
+            {education.map((item) => (
+              <li key={item.degree} className="relative rounded-3xl border border-slate-100 bg-white p-7 shadow-sm">
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-[2.6rem] top-8 h-4 w-4 rounded-full border-4 border-white bg-gradient-to-br from-sky-400 to-lavender-500 shadow"
+                />
+                <p className="text-sm font-semibold text-lavender-600">{item.years}</p>
+                <h3 className="mt-1 text-lg font-bold text-slate-800">{item.degree}</h3>
+                <p className="text-slate-500">{item.detail}</p>
+                <p className="mt-1 font-medium text-sky-700">{item.school}</p>
+                {item.coursework.length > 0 && (
+                  <ul className="mt-4 flex flex-wrap gap-2">
+                    {item.coursework.map((course) => (
+                      <li key={course} className="rounded-full bg-sky-50 px-3 py-1 text-sm text-sky-700">
+                        {course}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ol>
         </Section>
 
         <Contact />
@@ -155,11 +190,18 @@ function Hero() {
 
         <aside className="rounded-[2rem] border border-white/80 bg-white/70 p-8 shadow-xl shadow-lavender-100 backdrop-blur">
           <div className="flex items-center gap-4">
-            <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-400 to-lavender-500 text-2xl font-extrabold text-white">
-              {profile.name
-                .split(" ")
-                .map((part) => part[0])
-                .join("")}
+            <span className="shrink-0 rounded-3xl bg-gradient-to-br from-sky-400 to-lavender-500 p-1">
+              {/* Zoomed in so the face fills the frame */}
+              <span className="block h-28 w-28 overflow-hidden rounded-[1.25rem]">
+                <Image
+                  src={profile.photo}
+                  alt={`Photo of ${profile.name}`}
+                  width={320}
+                  height={400}
+                  priority
+                  className="h-full w-full origin-[50%_30%] scale-[1.9] object-cover object-top"
+                />
+              </span>
             </span>
             <div>
               <p className="font-bold text-slate-800">{profile.name}</p>

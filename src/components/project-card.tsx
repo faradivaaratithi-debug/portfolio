@@ -61,17 +61,19 @@ export function ProjectCard({ project }: { project: Project }) {
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 rounded-full bg-slate-800 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-700"
             >
-              Live demo <ArrowUpRight />
+              {project.liveLabel ?? "Live demo"} <ArrowUpRight />
             </a>
           )}
-          <a
-            href={project.source}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-sky-300 hover:text-sky-700"
-          >
-            <GitHubIcon className="h-4 w-4" /> Source code
-          </a>
+          {project.source && (
+            <a
+              href={project.source}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-sky-300 hover:text-sky-700"
+            >
+              <GitHubIcon className="h-4 w-4" /> Source code
+            </a>
+          )}
         </div>
       </div>
     </article>
