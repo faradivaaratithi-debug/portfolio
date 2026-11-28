@@ -29,7 +29,7 @@ export const profile = {
   // Paste your LinkedIn profile URL here to show the LinkedIn button.
   linkedin: "https://www.linkedin.com/in/faradiva-haque-tithi",
   // Put your CV at public/cv.pdf, then set this to "/cv.pdf" to show the CV buttons.
-  cv: "",
+  cv: "/cv.pdf",
   // Profile photo in the public folder.
   photo: "/profile.jpg",
 };
