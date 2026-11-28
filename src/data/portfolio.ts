@@ -7,15 +7,19 @@ export const profile = {
   tagline:
     "I build clean, full-stack web apps with React and Next.js, and I'm exploring computer vision with PyTorch.",
   about: [
-    "I'm a Computer Science & Engineering student at AIUB who enjoys turning ideas into products people can actually use. Most of my work is on the web: React and Next.js on the front end, REST APIs and PostgreSQL on the back end, and Google sign-in to tie it together.",
+    "I'm a full-stack web developer with a Computer Science & Engineering background from AIUB, and I enjoy turning ideas into products people can actually use. Most of my work is on the web: React and Next.js on the front end, REST APIs and PostgreSQL on the back end, and Google sign-in to tie it together.",
     "I like code that is easy to read, interfaces that feel calm, and shipping things end to end, from the database schema to a live deployment on Vercel. Outside web development, I've trained convolutional neural networks from scratch for image classification.",
   ],
   facts: [
     { label: "Focus", value: "Full-stack web development" },
     { label: "Study", value: "B.Sc. in CSE, AIUB" },
     { label: "Stack", value: "Next.js · React · TypeScript" },
-    { label: "Open to", value: "Internships & junior roles" },
+    { label: "Open to", value: "Full-time roles & internships" },
   ],
+  // Short status shown at the top of the page.
+  availability: "Open to work",
+  contactNote:
+    "I'm open to full-time developer roles, internships and freelance projects. If you have a role, a project or a question, I'd love to hear from you.",
   email: "tithifaradivahaque@gmail.com",
   github: "https://github.com/faradivaaratithi-debug",
   githubCoursework: "https://github.com/FaradivaTithi",

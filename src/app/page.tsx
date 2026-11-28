@@ -70,7 +70,7 @@ export default function Home() {
           </p>
         </Section>
 
-        <Section id="education" eyebrow="Education" title="Where I'm learning." className="bg-gradient-to-b from-white via-lavender-50/60 to-white">
+        <Section id="education" eyebrow="Education" title="Academic background." className="bg-gradient-to-b from-white via-lavender-50/60 to-white">
           <div className="max-w-3xl rounded-3xl border border-slate-100 bg-white p-8 shadow-sm">
             <h3 className="text-xl font-bold text-slate-800">{education.degree}</h3>
             <p className="mt-1 font-medium text-sky-700">{education.school}</p>
@@ -106,7 +106,7 @@ function Hero() {
         <div>
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white/70 px-4 py-1.5 text-sm font-medium text-sky-700">
             <span className="h-2 w-2 rounded-full bg-emerald-400" />
-            Open to internships
+            {profile.availability}
           </p>
           <h1 className="text-4xl font-extrabold leading-[1.1] tracking-tight text-slate-800 sm:text-6xl">
             Hi, I&apos;m <span className="text-gradient">{profile.name}</span>
@@ -182,8 +182,7 @@ function Contact() {
           Let&apos;s build something together.
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-lg text-white/90">
-          I&apos;m looking for internship opportunities. If you have a role, a project or a question, I&apos;d love
-          to hear from you.
+          {profile.contactNote}
         </p>
         <ul className="mt-10 flex flex-wrap justify-center gap-3">
           {links.map((link) => (
